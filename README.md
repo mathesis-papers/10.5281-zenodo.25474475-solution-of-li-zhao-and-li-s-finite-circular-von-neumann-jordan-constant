@@ -5,13 +5,15 @@
 We solve Li, Zhao and Li’s open problem (arXiv:2611.29266v1, §11(4), p. 29) by partitioning the mth roots of unity into n consecutive blocks to compute the finite upper circular von Neumann–Jordan constant of complex ℓ∞ⁿ for n < m. The constant equals one plus the sum of the moduli of the block sums divided by m, with block sizes differing by at most one. We characterize all maximizing pairs and prove a sharp upper sampling error bound for every complex Banach space.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25474476](https://doi.org/10.5281/zenodo.25474476)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25474475](https://doi.org/10.5281/zenodo.25474475)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [li-zhao-li-2026-finite-circular-constant](https://mathesis-omega-research.apps.chrono-ai.fun/papers/li-zhao-li-2026-finite-circular-constant?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Solution of Li, Zhao and Li’s finite circular von Neumann–Jordan constant problem. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/li-zhao-li-2026-finite-circular-constant?version=1
+Haobo Ma, Wenlin Zhang (2026). Solution of Li, Zhao and Li’s finite circular von Neumann–Jordan constant problem. Mathesis, version 1. https://doi.org/10.5281/zenodo.25474476
 
 ## Statement progress
 
