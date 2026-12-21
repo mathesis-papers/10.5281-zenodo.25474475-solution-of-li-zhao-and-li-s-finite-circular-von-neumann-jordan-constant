@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 78796,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "a2c402b1c7575bacde31b7c8d2d9637ebdccc6feb6ee22e336cc263fc26a2395",
+      "sha256": "a2c402b1c7575bacde31b7c8d2d9637ebdccc6feb6ee22e336cc263fc26a2395"
+    },
+    "source": {
+      "bytes": 6717,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "b69096899f839d7fa8e9725a9f894591ce475c67b8913d7c22415143f97a737d",
+      "sha256": "b69096899f839d7fa8e9725a9f894591ce475c67b8913d7c22415143f97a737d"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We solve Li, Zhao and Li’s open problem (arXiv:2611.29266v1, §11(4), p. 29) by partitioning the mth roots of unity into n consecutive blocks to compute the finite upper circular von Neumann–Jordan constant of complex ℓ∞ⁿ for n < m. The constant equals one plus the sum of the moduli of the block sums divided by m, with block sizes differing by at most one. We characterize all maximizing pairs and prove a sharp upper sampling error bound for every complex Banach space.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "806bbaa02ba8a926d25aee810c677646f47e5e3d",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/806bbaa02ba8a926d25aee810c677646f47e5e3d/D5/S3/Analytic/BanachGeometry/FiniteCircularConstant.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 78796,
+      "sha256": "a2c402b1c7575bacde31b7c8d2d9637ebdccc6feb6ee22e336cc263fc26a2395",
+      "url": "/api/v1/collected-papers/li-zhao-li-2026-finite-circular-constant/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-21T06:56:31.782487877Z",
+    "record": "li-zhao-li-2026-finite-circular-constant",
+    "repository_name": "10.5281-zenodo.25474475-solution-of-li-zhao-and-li-s-finite-circular-von-neumann-jordan-constant",
+    "source": {
+      "bytes": 6717,
+      "sha256": "b69096899f839d7fa8e9725a9f894591ce475c67b8913d7c22415143f97a737d",
+      "url": "/api/v1/collected-papers/li-zhao-li-2026-finite-circular-constant/files/source?version=1"
+    },
+    "title": "Solution of Li, Zhao and Li’s finite circular von Neumann–Jordan constant problem",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-21T06:56:31.782487877Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "li-zhao-li-2026-finite-circular-constant"
+  }
+}

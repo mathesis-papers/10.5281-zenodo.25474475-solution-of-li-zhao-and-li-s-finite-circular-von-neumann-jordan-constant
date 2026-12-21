@@ -1,0 +1,304 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Solution of Li, Zhao and Li's finite circular von Neumann--Jordan constant problem},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Complex sup-norm spaces; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Solution of Li, Zhao and Li's finite circular\\ von Neumann--Jordan constant problem}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+\newcommand{\Cm}{C_{\mathrm{NJ}}^{[m]}}
+\newcommand{\Co}{C_{\mathrm{NJ}}^\circ}
+\newcommand{\X}{\ell_\infty^n}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We solve Li, Zhao and Li's open problem (arXiv:2611.29266v1, \S11(4), p.~29)
+by partitioning the $m$th roots of unity into $n$ consecutive blocks to compute
+the finite upper circular von Neumann--Jordan constant of complex $\X$ for $n<m$.
+The constant equals one plus the sum of the moduli of the block sums divided
+by $m$, with block sizes differing by at most one.
+We characterize all maximizing pairs and prove a sharp upper sampling
+error bound for every complex Banach space.
+\end{abstract}
+
+\section{The finite optimum}
+Li, Zhao and Li list the following open problem \cite[\S11(4), p.~29]{LZL}.
+\begin{quote}
+\textquotedblleft Compute the finite constants $C_{\mathrm{NJ}}^{[m]}(\ell_\infty^n)$ in the region
+$n<m$. Theorem 3.4 provides a certified approximation but not a closed formula.\textquotedblright
+\end{quote}
+For the continuous average on complex $\X$, Li, Zhao and Li
+\cite[Lemma~7.2 and Theorem~7.3, pp.~18--19]{LZL} divide the circle into
+arcs and use concavity to show that equal spacing is optimal.
+The obstacle is that
+equal arcs need not contain equal numbers of roots. The two integers
+flanking $m/n$ determine the optimum.
+
+Let $m\ge2$ and $n\ge1$ be integers. Write $\X=\mathbb C^n$ with
+$\|x\|_\infty=\max_{0\le j<n}|x_j|$ and put $\alpha=\pi/m$,
+$\omega_m=e^{2i\alpha}$. Following \cite[(3.1), p.~6]{LZL}, set
+\[
+ Q_m(x,y)=\frac{\sum_{k=0}^{m-1}\|x+\omega_m^k y\|_\infty^2}
+ {m(\|x\|_\infty^2+\|y\|_\infty^2)},\qquad
+ \Cm(\X)=\sup_{(x,y)\ne(0,0)}Q_m(x,y).
+\]
+
+\begin{theorem}\label{main}
+For integers $m\ge2$ and $n\ge1$, let $\X$ be complex $n$-space with the
+supremum norm and $\Cm$ the supremum over nonzero pairs of the mean of
+$\|x+e^{2\pi i k/m}y\|^2$ over $0\le k<m$ divided by $\|x\|^2+\|y\|^2$.
+Set $\alpha=\pi/m$ and write $m=nq+r$ with $0\le r<n$. Then
+\begin{equation}\label{value}
+ \Cm(\X)=1+\frac{(n-r)\sin(q\alpha)+r\sin((q+1)\alpha)}
+                         {m\sin\alpha}.
+\end{equation}
+For $0\le j<n$, put $a_j=jq+\min(j,r)$ and $s_j=a_{j+1}-a_j$,
+where $a_n=m$. A maximizing pair is
+\begin{equation}\label{pair}
+ x_j=1,\qquad y_j=e^{-i(2a_j+s_j-1)\alpha}.
+\end{equation}
+\end{theorem}
+
+The formula gives $1$ for $n=1$ and $2$ for $n\ge m$, when each phase
+can have its own coordinate. For $n=2$, $m=4$, it gives $1+1/\sqrt2$.
+The fixed pair $(1,1),(1,-1)$ in \cite[\S10, p.~29]{LZL} gives $3/2$
+there. Rotating its second vector by $e^{-i\pi/4}$ gives \eqref{pair}.
+
+\newpage
+\section{How the roots split}
+For integers $0\le s\le m$ write $g(s)=\sin(s\alpha)/\sin\alpha$.
+A block of length $s$ starting at $a$ consists of the indices
+$a,\ldots,a+s-1$ modulo $m$. Its root sum is
+\begin{equation}\label{sum}
+ \sum_{k=0}^{s-1}\omega_m^{a+k}
+ =\omega_m^a\frac{1-e^{2is\alpha}}{1-e^{2i\alpha}}
+ =e^{i(2a+s-1)\alpha}g(s).
+\end{equation}
+
+\begin{lemma}\label{arc}
+For $m\ge2$, $\omega_m=e^{2\pi i/m}$ and a set $A$ of $s$ indices modulo $m$,
+$\big|\sum_{k\in A}\omega_m^k\big|\le \sin(s\pi/m)/\sin(\pi/m)$.
+For $0<s<m$, equality holds exactly for consecutive indices modulo $m$.
+\end{lemma}
+\begin{proof}
+We give the projection argument of Amiot
+\cite[Th\'eor\`eme~7 and Lemme~1, p.~6]{A}.
+Equation \eqref{sum} deals with blocks, including the empty and full sets.
+For $0<s<m$ we have $g(s)>0$, so suppose the sum is nonzero and project
+onto its direction. Its length is the sum of the selected projections.
+This sum is largest when we take the $s$ largest projections. They select
+a block, since projection is the cosine of angular distance in $[0,\pi]$.
+At a tie for the last place the two possible points are the endpoints
+of the arc, and either choice gives a block. Thus the length is at most
+the projection of a block sum, hence at most $g(s)$. Equality requires
+a maximizing selection, since exchanging a smaller projection for a larger
+one strictly increases the sum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For a nonzero pair set $A=\|x\|_\infty$, $B=\|y\|_\infty$ and
+$D=A^2+B^2$. Assign each $k$ to one coordinate $j$ attaining the maximum
+in $\|x+\omega_m^k y\|_\infty$. Write $I_j$ for the assigned set,
+$t_j=|I_j|$ and $S_j=\sum_{k\in I_j}\omega_m^k$. Expanding the square
+and applying Lemma~\ref{arc} gives
+\begin{align*}
+ \sum_{k\in I_j}\|x+\omega_m^k y\|_\infty^2
+ &=t_j(|x_j|^2+|y_j|^2)+2\operatorname{Re}(\overline{x_j}y_j S_j)\\
+ &\le t_jD+2ABg(t_j).
+\end{align*}
+For positive lengths this optimization is the adjacent-chord problem of
+Demaine et al.\ \cite[Lemma~4.7 and Corollary~4.8, p.~28]{D}, since
+$2\sin(t\alpha)$ is the chord spanning $t$ steps. To include zero lengths,
+observe that for $0\le t<m$ the differences
+\[
+ g(t+1)-g(t)=\frac{\cos((t+1/2)\alpha)}{\cos(\alpha/2)}
+\]
+strictly decrease. If two sizes differ by at least two, moving one unit
+from the larger to the smaller strictly increases the sum of the $g(t_j)$.
+There are finitely many size lists with total $m$, so a maximum requires
+$r$ sizes $q+1$ and $n-r$ sizes $q$. Write $T$ for the sum of $g$ over
+these sizes. Summing and using $2AB\le D$ yields
+\[
+ mD Q_m(x,y)\le mD+2ABT\le (m+T)D.
+\]
+For \eqref{pair} both norms are one. On the block starting at $a_j$ of
+length $s_j$, equation \eqref{sum} gives
+\[
+ \sum_{k=a_j}^{a_j+s_j-1}|1+\omega_m^k y_j|^2=2s_j+2g(s_j).
+\]
+The blocks partition the indices, allowing empty blocks when $n>m$.
+Taking coordinate maxima can only increase the total $2m+2T$.
+This attains the upper bound and proves \eqref{value}.
+\end{proof}
+
+\section{All maximizing pairs}
+\begin{corollary}\label{all}
+In complex $\ell_\infty^n$ consider pairs $(x,y)\ne(0,0)$ maximizing the
+mean of $\|x+e^{2\pi ik/m}y\|_\infty^2$ over $0\le k<m$ divided by
+$\|x\|_\infty^2+\|y\|_\infty^2$, for integers $n\ge1,m\ge2$.
+Put $\alpha=\pi/m$ and $q=\lfloor m/n\rfloor$. For $2\le n\le m$
+all such pairs arise as follows.
+Partition the roots cyclically into $n$ blocks of lengths $q$ or $q+1$
+in any order and assign them bijectively to the coordinates.
+Choose all $x_j$ of the same positive modulus. For a block starting at
+$a$ of length $s$ assigned to $j$, take $y_j=x_j e^{-i(2a+s-1)\alpha}$.
+For $n>m$ both norms must equal some $A>0$ and for each $m$th root
+$z$ some coordinate must satisfy $x_j=zy_j$ and $|x_j|=A$.
+These conditions suffice. For $n=1$ every nonzero pair maximizes.
+\end{corollary}
+\begin{proof}
+Here $T>0$, so equality forces $A=B>0$ and the maximizing sizes.
+Each is between $1$ and $m-1$. Equality in the first term of the
+coordinate estimate forces $|x_j|=|y_j|=A$ for every $j$.
+The second term then requires $|S_j|=g(t_j)>0$ and
+$\overline{x_j}y_j S_j$ positive real. Lemma~\ref{arc} gives the blocks,
+and \eqref{sum} gives the stated phases. Conversely, the lower bound
+above scales by $A^2$ for any such partition, giving equality.
+For $n>m$ each summand is bounded by $(A+B)^2\le2D$,
+and equality in both inequalities at every root gives exactly the stated condition
+by scalar triangle equality. For $n=1$ the cross term averages to zero.
+\end{proof}
+
+
+\paragraph{Connection with arc inequalities.}
+Rotate each set of assigned roots so its sum is nonnegative real.
+For $n\le m$ every open arc of length $2\alpha$ then contains at most
+$n$ points counting multiplicities. Lev's bound \cite[Theorem~1, p.~2]{L}
+gives $\sum_j|S_j|\le n\sin(\pi/n)/\sin\alpha$.
+The sharper bound $T$ also follows from R{\o}dseth
+\cite[Theorem~4, (11), pp.~10--11]{R}. Indeed, perturb the rotations
+slightly to separate all points, preserving the arc condition within each
+set. Take $N=m$, $\varphi=2\alpha$, $k=\lceil m/n\rceil$ and let the
+minimum separation parameter $\delta$ tend to zero. The two coefficients
+of $g(k),g(k-1)$ tend to $m-(k-1)n,kn-m$, respectively. This gives
+$T$ also when $n$ divides $m$. Let the perturbations tend to zero.
+
+\section{Sampling on a complex Banach space}
+Li, Zhao and Li \cite[Theorem~3.4, (3.6)--(3.7), p.~8]{LZL} bound the
+two errors by $(1+\sqrt2)\pi/(2m)$. A supporting functional gives
+quadratic decay even when the norm has corners.
+
+\begin{theorem}\label{cost}
+Let $X$ be a nonzero complex Banach space and $m\ge2$ an integer.
+For $\|x\|^2+\|y\|^2=1$ put $f(t)=\|x+e^{it}y\|^2$.
+Let $C_m,c_m$ denote the supremum and infimum over these pairs of the
+mean of $f(2\pi k/m)$ for $0\le k<m$, and $C,c$ those of the normalized
+integral over $[0,2\pi]$. With $\alpha=\pi/m$,
+\[
+ 0\le C_m-C\le1-\sin(\alpha)/\alpha\le\alpha^2/6,\qquad
+ 0\le c-c_m\le\alpha^2/3 .
+\]
+The bound $1-\sin(\alpha)/\alpha$ is attained on complex $\ell_\infty^m$.
+\end{theorem}
+\begin{proof}
+Rotating $y$ and averaging the finite mean gives the integral, hence
+both signs \cite[Theorem~3.2, p.~7]{LZL}. At any $t$ take a functional
+$u$ of norm at most one with $|u(x+e^{it}y)|^2=f(t)$ by Hahn--Banach.
+Then $h(s)=|u(x)+e^{is}u(y)|^2$ lies below $f$ and has the form
+$b+d\cos(s-\beta)$ with $0\le d=2|u(x)u(y)|\le1$. Thus
+\[
+ \frac{f(t+v)+f(t-v)}2\ge f(t)-1+\cos v .
+\]
+Integrating for $0\le v\le\alpha$ at each sample and adding the cells
+bounds the finite mean minus the integral by $1-\sin(\alpha)/\alpha$.
+Take suprema and use $1-\cos v\le v^2/2$. For $X=\ell_\infty^m$,
+Theorem~\ref{main} gives $C_m=2$ and \cite[Theorem~7.3, (7.3), p.~19]{LZL}
+gives $C=1+\sin(\alpha)/\alpha$.
+
+For the other direction $h''\ge-1$, so $h(s)+s^2/2$ is convex. Taking
+the supremum over all such functionals gives convexity of $f(s)+s^2/2$.
+On a sampling interval $[a,a+2\alpha]$, this bounds $f(a+v)$ above by
+the linear interpolant of the endpoint values plus $v(2\alpha-v)/2$.
+The latter term has mean $\alpha^2/3$. Average over all intervals and
+take infima.
+\end{proof}
+
+\begin{corollary}\label{lower}
+For integers $m,n\ge2$, the infimum over nonzero pairs in complex
+$\ell_\infty^n$ of the mean of $\|x+e^{2\pi ik/m}y\|_\infty^2$
+for $0\le k<m$ divided by $\|x\|_\infty^2+\|y\|_\infty^2$ is $1/2$.
+\end{corollary}
+\begin{proof}
+The mean dominates the mean in each coordinate, namely
+$|x_j|^2+|y_j|^2$ by cancellation. It therefore dominates both squared
+norms. Two distinct coordinate vectors attain equality in the quotient,
+as for the integral in \cite[Theorem~7.3, p.~19]{LZL}.
+\end{proof}
+
+\paragraph{Equality under rotation.}
+Li, Zhao and Li \cite[\S11(2), p.~29]{LZL} ask to
+\textquotedblleft Characterize the spaces for which
+$C^\circ_{\mathrm{NJ}}(X)=C_{\mathrm{NJ}}(X)$.\textquotedblright\
+The following criterion uses only two-point quotients.
+
+\begin{corollary}\label{rotation}
+For a nonzero complex Banach space $X$, write
+$R_t(x,y)=(\|x+e^{it}y\|^2+\|x-e^{it}y\|^2)/2$ for pairs with
+$\|x\|^2+\|y\|^2=1$. Let $K$ be the supremum of $R_0$ over these pairs.
+The supremum of their normalized circle means of $\|x+e^{it}y\|^2$
+equals $K$ if and only if for every $\varepsilon>0$ a single such pair
+satisfies $R_t\ge K-\varepsilon$ for every real $t$.
+In finite dimension one may require $R_t=K$ for all $t$.
+\end{corollary}
+\begin{proof}
+Each $R_t\le K$ by rotation, and its mean equals that of the squared
+norm. The functions $R_t$ are uniformly $4$-Lipschitz in $t$ by the
+reverse triangle inequality and $\|x\|+\|y\|\le2$.
+A deficit of $\varepsilon$ persists at level $\varepsilon/2$ within
+distance $\varepsilon/8$, so mean deficits tending to zero force uniform
+convergence to $K$. The converse follows by integration. In finite
+dimension compactness gives a pair attaining the maximum mean.
+\end{proof}
+The Hadamard bound and the power-type comparisons in
+\cite[\S11(1),(3), p.~29]{LZL} remain outside these arguments.
+{\raggedright
+\paragraph{Lean formalization.}
+In the namespace \texttt{FiniteCircular},
+\href{https://github.com/the-omega-institute/trureturing/blob/806bbaa02ba8a926d25aee810c677646f47e5e3d/D5/S3/Analytic/BanachGeometry/FiniteCircularConstant.lean}{\texttt{circularConstant\_eq}}
+proves \eqref{value} on $\mathrm{Fin}(n)\to\mathbb C$ with the supremum norm.
+In the same file \texttt{extremal\_norms} and \texttt{extremal\_quotient}
+give the unit norms and attainment in \eqref{pair}.
+\href{https://github.com/the-omega-institute/trureturing/blob/806bbaa02ba8a926d25aee810c677646f47e5e3d/D5/S3/Analytic/BanachGeometry/FiniteCircularSharpRoot.lean}{\texttt{norm\_root\_subset\_sum\_le}}
+gives the bound in Lemma~\ref{arc}, and
+\href{https://github.com/the-omega-institute/trureturing/blob/806bbaa02ba8a926d25aee810c677646f47e5e3d/D5/S3/Analytic/BanachGeometry/FiniteCircularProfile.lean}{\texttt{profile\_sum\_le\_balanced}}
+gives the size bound. The equality characterization in the lemma and
+the results from Corollary~\ref{all} through Corollary~\ref{rotation}
+have written proofs above.\par}
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{A} Emmanuel Amiot, \emph{Gammes bien r\'eparties et transform\'ee de Fourier discr\`ete},
+\href{https://arxiv.org/pdf/math/0604210v1}{arXiv:math/0604210v1} (2006).
+\bibitem{D} Erik D. Demaine, Francisco Gomez-Martin, Henk Meijer, David Rappaport,
+Perouz Taslakian, Godfried T. Toussaint, Terry Winograd and David R. Wood,
+\emph{The Distance Geometry of Music},
+\href{https://arxiv.org/pdf/0705.4085v1}{arXiv:0705.4085v1} (2007).
+\bibitem{L} Vsevolod F. Lev, \emph{More on Points and Arcs},
+Integers 7(2) (2007), \#A24. \href{https://doi.org/10.5281/zenodo.8347656}{doi:10.5281/zenodo.8347656}.
+\bibitem{R} {\O}ystein J. R{\o}dseth, \emph{Exponential Sums and Distinct Points on Arcs},
+\href{https://arxiv.org/pdf/0812.4653v1}{arXiv:0812.4653v1} (2008).
+\bibitem{LZL} Haiying Li, Yijia Zhao and Yongjin Li,
+\emph{Circular von Neumann--Jordan Constants in Complex Banach Spaces},
+22 November 2026. \href{https://arxiv.org/pdf/2611.29266v1}{arXiv:2611.29266v1}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
